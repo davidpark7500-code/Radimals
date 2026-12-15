@@ -10,7 +10,7 @@ def drive(pg,limit=900,pref=None):
         key=(s['txt'],s['m'],s['r']); same=same+1 if key==last else 0; last=key
         if same>60: print('  STUCK',s); return False
         if s['m']:
-            if s.get('mv'): pg.evaluate("()=>{menuState.move('down');menuState.a();}")
+            if s.get('mv'): pg.evaluate("()=>{menuState.go(1);menuState.a();}")
             elif pref and s['txt'].startswith(pref[0]): pg.evaluate("(n)=>{for(let i=0;i<n;i++)menuState.move('down');menuState.a();}",pref[1])
             else: pg.keyboard.press('z')
         elif s['ty'] or s['r']: pg.keyboard.press('z')
